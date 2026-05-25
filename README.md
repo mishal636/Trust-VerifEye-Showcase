@@ -20,6 +20,7 @@
 ![Trust VerifEye Dashboard](<img width="424" height="640" alt="trustverifeye" src="https://github.com/user-attachments/assets/baf6845d-a317-420b-acee-0cadf322f5e0" />)
 *View the live extension on the [Chrome Web Store](https://chromewebstore.google.com/detail/Trust%20VerifEye/gkmjnnoefnmigpjpgkmbhagibnjaodao).*
 
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/gkmjnnoefnmigpjpgkmbhagibnjaodao?label=Chrome%20Web%20Store&color=34d399&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/Trust%20VerifEye/gkmjnnoefnmigpjpgkmbhagibnjaodao)
 ---
 
 ## 🚀 The Architecture (How it Works)
