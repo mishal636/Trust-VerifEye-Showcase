@@ -350,8 +350,6 @@ chrome.storage.local {
 | Permission | Reason |
 |---|---|
 | `storage` | All telemetry, cache, config |
-| `tabs` | Get active tab URL for scanning |
-| `activeTab` | Access current tab's domain |
 | `webNavigation` | `onBeforeNavigate` to reset score state on new page load |
 | `notifications` | Reserved for future push alerts |
 | `host_permissions: <all_urls>` | Content script injection + tab URL reading |
