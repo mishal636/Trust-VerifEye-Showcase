@@ -18,6 +18,7 @@
 
 <img width="768" height="432" alt="promo" src= "https://github.com/user-attachments/assets/d7e21b3e-9c88-4701-86b1-8d5191518a16" />
 <br>
+
 *View the live extension on the Chrome Web Store.*
 
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/gkmjnnoefnmigpjpgkmbhagibnjaodao?label=Chrome%20Web%20Store&color=34d399&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/Trust%20VerifEye/gkmjnnoefnmigpjpgkmbhagibnjaodao)
