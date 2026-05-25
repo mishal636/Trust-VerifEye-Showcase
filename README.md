@@ -17,7 +17,7 @@
 
 > **Trust VerifEye** is a localized, privacy-first Chrome Extension that acts as a personal Security Operations Center (SOC) analyst for everyday users. It evaluates domain integrity in real-time and leverages Large Language Models (LLMs) to detect sophisticated phishing attempts, fake stores, and structural web risks.
 
-![Trust VerifEye Dashboard](<img width="426" height="240" alt="0525" src="https://github.com/user-attachments/assets/d7e21b3e-9c88-4701-86b1-8d5191518a16" />)
+![Trust VerifEye Dashboard](https://github.com/user-attachments/assets/d7e21b3e-9c88-4701-86b1-8d5191518a16)
 *View the live extension on the [Chrome Web Store](https://chromewebstore.google.com/detail/Trust%20VerifEye/gkmjnnoefnmigpjpgkmbhagibnjaodao).*
 
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/gkmjnnoefnmigpjpgkmbhagibnjaodao?label=Chrome%20Web%20Store&color=34d399&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/Trust%20VerifEye/gkmjnnoefnmigpjpgkmbhagibnjaodao)
