@@ -21,6 +21,8 @@
 *View the live extension on the Chrome Web Store.*
 
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/gkmjnnoefnmigpjpgkmbhagibnjaodao?label=Chrome%20Web%20Store&color=34d399&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/Trust%20VerifEye/gkmjnnoefnmigpjpgkmbhagibnjaodao)
+
+
 ---
 
 ## 🚀 The Architecture (How it Works)
