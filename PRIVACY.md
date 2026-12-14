@@ -1,36 +1,42 @@
 # Privacy Policy for Trust VerifEye
 
-**Effective Date:** 19/05/2026
+**Effective date:** 14/12/2026. Applies to version 2.0.0 and later. Version 1.0.0 is covered by the [earlier policy](https://github.com/mishal636/Trust-VerifEye-Showcase/blob/8d23332/PRIVACY.md).
 
-Thank you for choosing Trust VerifEye. This extension is independently engineered and maintained. We are committed to protecting your personal information and your right to privacy through a strict "Bring Your Own Key" (BYOK) architecture. 
+Trust VerifEye is built and maintained by one independent developer. The developer runs no server for it and receives no data from it.
 
-This Privacy Policy comprehensively discloses how our Chrome Extension collects, uses, stores, and shares your data.
+## 1. What the extension reads
+* **Addresses.** It reads the address of each page you open, to check it for signs of a scam.
+* **Form fields.** On a risky site, it looks at how a field is described (its type, name and label) to recognise password, code and card fields. It never reads what you type.
+* **Your Gemini API key,** if you add one in Settings.
 
-## 1. Data Collection: What Information We Collect
-To provide real-time phishing detection and AI analysis, Trust VerifEye collects the following information locally on your device:
-* **Browsing Data (URLs):** We collect the Uniform Resource Locator (URL) of your active tab via the `activeTab` and `tabs` permissions.
-* **API Key:** We collect the Google Gemini API key you manually provide in the extension settings.
-* **Local Telemetry:** We collect basic usage metrics (number of sites scanned, blocked, or warned) to generate your personal "Trust Quotient" dashboard. 
+## 2. What is stored on your device
+This is kept in Chrome's local storage for the extension and is not synced:
+* your API key and settings
+* sites you trust, and sites whose warnings you paused for 6 hours
+* stats: daily totals, recent flagged sites, and the sites checked today so that each is counted once
+* AI answers, for 24 hours
 
-## 2. Data Use: How We Handle Your Information
-The data collected is used strictly for the functionality of the extension:
-* **Security Triage:** The collected URL is analyzed locally to check for IP addresses, suspicious patterns, and known risks.
-* **UI Injection:** Using the `<all_urls>` permission, if a high-risk domain is detected, we use the URL context to inject our visual warning banner or block-page interstitial into the page.
-* **AI Deep Scan:** The URL and flagged risk factors are utilized to prompt the AI for a deep threat analysis.
+Your key is stored without encryption. Anyone with access to your Chrome profile could read it.
 
-## 3. Data Storage: Where Your Information Lives
-Trust VerifEye operates on a 100% local storage model. We do not own, rent, or operate any external databases.
-* **Local Sandboxing:** Your Gemini API key, AI verdicts, and telemetry data are stored entirely locally on your own device within your browser's sandboxed environment (`chrome.storage.local`).
-* **No Developer Access:** The developer has absolutely zero visibility into your browsing habits, history, or API key.
+## 3. What is sent, and to whom
+**Without a Gemini key, nothing leaves your device.**
 
-## 4. Data Sharing: Who We Share Your Information With
-We do not sell, rent, or trade your personal information or browsing history to any advertisers or data brokers. Data is only shared with the following essential third party to provide core functionality:
-* **Google Gemini API:** When a deep scan is triggered (automatically or manually), or when fetching trusted regional domains, the current URL and threat indicators are transmitted directly to Google's official Gemini API endpoints using your personal API key. 
-* This data is subject to Google’s own Privacy Policy and Terms of Service (Google does not use data submitted via the Gemini API to train their models). We do not intercept or proxy these requests.
+With a key, the extension sends requests directly to the Google Gemini API:
+* **AI review:** the domain name (for example `example.com`, not the full address) and the warning signs found. This happens automatically for flagged sites, and for any site when you ask for it.
+* **Local brands:** your region, taken from your time zone (for example `Dubai`), about once a week, to suggest local brands that scammers imitate.
 
-## 5. User Rights and Control
-You have complete control over your data:
-* **Deleting Data:** You can remove your API key at any time by clicking "Remove Key from Browser" in the Settings page. You can wipe all local scanning history, caches, and telemetry data by uninstalling the extension or clearing your Chrome browser's extension data.
+Your key goes with these requests so that Google accepts them. Google handles the data under its own terms and privacy policy. On the free tier of the Gemini API, Google may use what is sent to improve its products. See the [Gemini API terms](https://ai.google.dev/gemini-api/terms).
 
-## 6. Contact Us
-If you have any questions or concerns about this Privacy Policy or our data practices, please contact the developer at: mishalmohammed3@gmail.com
+Nothing is sold, and nothing is shared with advertisers, data brokers or anyone else.
+
+## 4. Permissions
+* **Storage:** keeps the data listed in section 2.
+* **Access to all sites:** checks each address and shows warnings on the page.
+
+## 5. Your control
+* Remove your key in Settings to stop all requests to Google.
+* Remove trusted sites and paused warnings in Settings.
+* Uninstall the extension to delete everything it stored.
+
+## 6. Contact
+Questions about this policy: mishalmohammed3@gmail.com

@@ -1,4 +1,53 @@
-# Trust VerifEye — SOC Tool Architecture & Post-Mortem
+# Trust VerifEye: Architecture
+
+## Version 2.0.0
+
+Version 2 keeps the 100-point engine and rebuilds most of what surrounds it.
+
+```
+trustverifeye/
+├── manifest.json
+├── data/
+│   ├── global_hub.json     # Official sites
+│   └── brands.json         # Brands that scammers imitate, with their official domains
+├── popup/                  # Verdict, reasons and stats
+├── options/                # AI key, trusted sites, paused warnings, appearance
+└── scripts/
+    ├── background.js       # Service worker: scoring and stats
+    ├── shared.js           # Score bands, points, AI request: one copy for popup and background
+    ├── content.js          # Banner, full-page warning, field warning
+    ├── fields.js           # Recognises password, code and card fields
+    └── glass.js, glass.css # Glass surfaces shared by every screen
+```
+
+**Flow**
+
+1. The content script starts before the page's own code and asks the background for a score.
+2. The background checks the official and trusted lists, then scores the address. Devices on the local network are skipped.
+3. The content script shows nothing, a banner or a full-page warning.
+4. On a risky site, focusing a password, code or card field shows a warning beside it, even while other warnings are paused.
+5. If a key is set and the site is flagged, the background asks Gemini for a second opinion.
+
+**Decisions**
+
+| Decision | Reason |
+|---|---|
+| Points live in one table, used for both the score and its explanation | The reasons shown always add up to the score |
+| Brand names match whole words, joined words and one-letter typos | Version 1 searched for plain text, so "apple" matched "pineapple" |
+| Gemini can suggest brands to watch for, never sites to trust | A wrong AI answer must not mark a site as official |
+| Gemini can never clear a look-alike | The address is stronger evidence than the model's opinion |
+| Gemini models are tried one at a time | Each request counts against the user's own quota. |
+| Warnings live in a closed shadow root and return if removed | A scam page should not be able to hide its own warning |
+| Only real clicks count on "Continue anyway" and "Hide" | Page code cannot press them |
+| The glass becomes solid when the system asks for less transparency or more contrast | Text stays readable for everyone |
+
+Ten automated tests cover scoring, warning levels, pauses, stored data, AI failures and field recognition.
+
+---
+
+> Everything below describes version 1.0.0 and is kept as a record.
+
+## Version 1: SOC Tool Architecture & Post-Mortem
 
 > **Version:** 1.0.0 · **Platform:** Chrome Extension (Manifest V3) · **Author:** Mishal
 
