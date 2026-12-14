@@ -16,7 +16,7 @@ This is kept in Chrome's local storage for the extension and is not synced:
 * stats: daily totals, recent flagged sites, and the sites checked today so that each is counted once
 * AI answers, for 24 hours
 
-Your key is stored without encryption. Anyone with access to your Chrome profile could read it.
+By default, your key is saved on disk without encryption, so someone with access to your Chrome profile could read it. If you turn on **Forget key when Chrome closes** in Settings before saving it, the key is kept in memory only and never written to disk.
 
 ## 3. What is sent, and to whom
 **Without a Gemini key, nothing leaves your device.**
