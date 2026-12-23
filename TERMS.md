@@ -33,4 +33,4 @@ The Service and its original content, features, and functionality are and will r
 We reserve the right, at our sole discretion, to modify or replace these Terms at any time. By continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms.
 
 ### 7. Contact Us
-If you have any questions about these Terms, please contact us at: **mishalmohammed3@gmail.com**
+If you have any questions about these Terms, please contact us at: **contact@trustverifeye.com**
