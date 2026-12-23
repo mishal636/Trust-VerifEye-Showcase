@@ -118,7 +118,7 @@ Trust VerifEye reads addresses, not page content. It cannot catch every scam, an
 - Checks, history, stats and settings stay in your browser. There is no VerifEye server, and the developer receives nothing.
 - The addresses you visit are checked on your device. The only thing it always fetches is two public lists of reported phishing sites, about twice a day; those downloads send nothing about you or your browsing.
 - With the optional site age check on (off by default), a site's domain name is sent once to the registry that runs it, to read its registration date.
-- With a key, Google receives the domain name and warning signs of sites that are flagged or that you ask about. About once a week it also receives your region, taken from your time zone, to suggest local brands to watch for.
+- With a key, Google receives the domain name and warning signs of sites that are flagged or that you ask about. About once a week, and when it changes, it also receives the city from your time zone, to suggest local brands to watch for.
 
 Read the full [privacy policy](PRIVACY.md) and [terms](TERMS.md).
 
