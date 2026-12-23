@@ -63,4 +63,4 @@ Nothing is sold, and nothing is shared with advertisers, data brokers or anyone 
 * Uninstall the extension to delete everything it stored.
 
 ## 6. Contact
-Questions about this policy: mishalmohammed3@gmail.com
+Questions about this policy: privacy@trustverifeye.com
