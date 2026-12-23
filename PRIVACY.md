@@ -21,6 +21,7 @@ This is kept in Chrome's local storage for the extension and is not synced:
 * history: the sites you were warned about in the last 30 days, with their addresses but without the part after a "?"
 * stats: totals and warnings for the last 14 days, recent flagged sites, and the sites checked today so that each is counted once
 * AI answers, for 24 hours
+* the regions this device was in during the last 30 days (for example "UAE and the Gulf"), taken from its time zone, to check addresses against the brands scammers imitate there. These are never sent anywhere.
 * if you turn on the site age check: the registration dates it found, for up to 1,000 sites
 
 Downloads waiting for your choice are kept in memory only, until Chrome closes.
@@ -34,7 +35,7 @@ No address you visit, and nothing you type, is ever sent to the developer. There
 
 **If you add a Gemini key,** the extension sends requests directly to the Google Gemini API:
 * **AI review:** the domain name (for example `example.com`, not the full address) and the warning signs found. This happens automatically for flagged sites, and for any site when you ask for it.
-* **Local brands:** your region, taken from your time zone (for example `Dubai`), about once a week, to suggest local brands that scammers imitate.
+* **Local brands:** the city from your time zone (for example `Dubai`), about once a week and whenever that city changes, to suggest more local brands that scammers imitate.
 
 Your key goes with these requests so that Google accepts them. Google handles the data under its own terms and privacy policy. On the free tier of the Gemini API, Google may use what is sent to improve its products. See the [Gemini API terms](https://ai.google.dev/gemini-api/terms).
 
