@@ -8,6 +8,7 @@ Trust VerifEye is built and maintained by one independent developer. The develop
 All of this is read inside your browser and stays there, except what section 3 lists.
 * **Addresses.** It reads the address of each page you open, to check it for signs of a scam.
 * **Links you point at.** When you hold the pointer over a link, it reads where the link goes, to warn you before you click. You can turn this off in Settings.
+* **Links and QR codes you ask about.** When you right-click a link or a picture of a QR code and choose to check it, it reads the address and scores it on your device. To read a QR code, it takes a picture of the visible part of the page and reads the code from it on your device. The picture is not kept or sent.
 * **Shopping pages.** On a page that sells something, it looks for contact details, a returns policy and very large discounts, signs of a fake shop. Only yes-or-no answers are kept, and only inside the extension.
 * **Form fields.** On a risky site, it looks at how a field is described (its type, name and label) to recognise password, code and card fields. It never reads what you type.
 * **Downloads,** only if you turn on **Warn about risky downloads** in Settings and allow Chrome's permission for it. It reads the file's name, type and address, to pause programs and installers that come from risky sites.
@@ -41,6 +42,8 @@ Your key goes with these requests so that Google accepts them. Google handles th
 
 **If you turn on the site age check (off by default).** With **Check how new a site is** on in Settings, the extension looks up when a site's domain was registered, because scam sites are often only days old. It sends the domain name only (for example `example.com`, not the full address) directly to the registry that runs that domain's ending, using the public RDAP protocol. It finds that registry through a public list from IANA (`data.iana.org`), which it downloads about once a week. Each domain is looked up once; official sites, sites you trust or block, and sites on shared hosting are never looked up. No key or other data goes with these requests. Registries handle them under their own policies.
 
+**If a QR code can't be read from the screen,** the extension loads that picture again from the address the page got it from. That server sees the same kind of request as when the page loaded the picture. The address inside the code is not sent.
+
 **If you choose Report phishing** on the history page, the extension opens Google Safe Browsing's report form with the site's address filled in. Nothing is sent unless you submit that form yourself.
 
 Nothing is sold, and nothing is shared with advertisers, data brokers or anyone else.
@@ -48,6 +51,7 @@ Nothing is sold, and nothing is shared with advertisers, data brokers or anyone 
 ## 4. Permissions
 * **Storage, and unlimited storage:** keeps the data listed in section 2. The phishing lists are larger than Chrome's default storage limit for extensions.
 * **Alarms:** refreshes the phishing lists on time.
+* **Context menus:** adds the check to the right-click menu.
 * **Access to all sites:** checks each address and shows warnings on the page.
 * **Downloads (optional):** asked for only when you turn on **Warn about risky downloads**. Turning the switch off gives the permission back.
 
