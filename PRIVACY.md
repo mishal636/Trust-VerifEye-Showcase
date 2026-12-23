@@ -45,8 +45,8 @@ Your key goes with these requests so that Google accepts them. Google handles th
 Nothing is sold, and nothing is shared with advertisers, data brokers or anyone else.
 
 ## 4. Permissions
-* **Storage, and unlimited storage:** keeps the data listed in section 2. The phishing list is larger than Chrome's default storage limit for extensions.
-* **Alarms:** refreshes the phishing list on time.
+* **Storage, and unlimited storage:** keeps the data listed in section 2. The phishing lists are larger than Chrome's default storage limit for extensions.
+* **Alarms:** refreshes the phishing lists on time.
 * **Access to all sites:** checks each address and shows warnings on the page.
 * **Downloads (optional):** asked for only when you turn on **Warn about risky downloads**. Turning the switch off gives the permission back.
 
