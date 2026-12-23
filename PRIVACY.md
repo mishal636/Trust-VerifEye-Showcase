@@ -17,7 +17,7 @@ All of this is read inside your browser and stays there, except what section 3 l
 This is kept in Chrome's local storage for the extension and is not synced:
 * your API key and settings
 * sites you trust, sites you block, and sites whose warnings you paused for 6 hours
-* a list of reported phishing sites, downloaded as described in section 3
+* lists of reported phishing sites, downloaded as described in section 3
 * history: the sites you were warned about in the last 30 days, with their addresses but without the part after a "?"
 * stats: totals and warnings for the last 14 days, recent flagged sites, and the sites checked today so that each is counted once
 * AI answers, for 24 hours
@@ -30,7 +30,7 @@ By default, your key is saved on disk without encryption, so someone with access
 ## 3. What is sent, and to whom
 No address you visit, and nothing you type, is ever sent to the developer. There is no developer server to send it to.
 
-**Always: the phishing list download.** About twice a day, the extension downloads a public list of reported phishing sites (the Phishing URL Blocklist by malware-filter) from `malware-filter.pages.dev`, or from its copy on `curbengh.github.io` if that fails. This is a plain download, the same file for everyone. It sends nothing about you or the sites you visit; like any download, the server that hosts the file sees your IP address. Sites are matched against the list on your device.
+**Always: the phishing list downloads.** About twice a day, the extension downloads two public lists of reported phishing sites: PhishDestroy's list from `raw.githubusercontent.com` (GitHub), and CERT Polska's warning list from `hole.cert.pl`. These are plain downloads, the same files for everyone. They send nothing about you or the sites you visit; like any download, the server that hosts a file sees your IP address. Sites are matched against the lists on your device. A list of the most visited sites, which keeps them from being flagged by mistake, comes inside the extension and is not downloaded.
 
 **If you add a Gemini key,** the extension sends requests directly to the Google Gemini API:
 * **AI review:** the domain name (for example `example.com`, not the full address) and the warning signs found. This happens automatically for flagged sites, and for any site when you ask for it.
