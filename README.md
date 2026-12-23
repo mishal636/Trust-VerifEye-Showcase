@@ -123,4 +123,4 @@ Read the full [privacy policy](PRIVACY.md) and [terms](TERMS.md).
 
 ---
 
-*The source code is private to protect the detection logic. [Version 1 of this page](https://github.com/mishal636/Trust-VerifEye-Showcase/tree/8d23332) is still available.*
+*© 2026 Mishal. All rights reserved, see [LICENSE](LICENSE). The source code is private to protect the detection logic. [Version 1 of this page](https://github.com/mishal636/Trust-VerifEye-Showcase/tree/8d23332) is still available.*
