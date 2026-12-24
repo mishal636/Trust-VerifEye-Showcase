@@ -12,6 +12,8 @@
 
 This page describes version 2. The badge above shows the version that is live in the store.
 
+**Official website: [trustverifeye.com](https://trustverifeye.com)**
+
 [Version 1 and 2 compared](#version-1-and-version-2) · [How it works](#how-it-works) · [Privacy](#privacy) · [Architecture](ARCHITECTURE.md)
 
 ---
