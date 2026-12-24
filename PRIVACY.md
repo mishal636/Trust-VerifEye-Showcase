@@ -21,7 +21,7 @@ This is kept in Chrome's local storage for the extension and is not synced:
 * your API key and settings
 * sites you trust, sites you block, and sites whose warnings you paused for 6 hours
 * lists of reported phishing sites, downloaded as described in section 3
-* history: the sites you were warned about in the last 30 days, with their addresses but without the part after a "?"
+* history: the sites you were warned about in the last 30 days, with their addresses but without the part after a "?", and the warning signs found
 * stats: totals and warnings for the last 14 days, recent flagged sites, and the sites checked today so that each is counted once
 * AI answers, for 24 hours
 * the regions this device was in during the last 30 days (for example "UAE and the Gulf"), taken from its time zone, to check addresses against the brands scammers imitate there. These are never sent anywhere.
