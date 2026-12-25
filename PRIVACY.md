@@ -43,7 +43,7 @@ No address you visit, and nothing you type, is ever sent to the developer. There
 
 Your key goes with these requests so that Google accepts them. Google handles the data under its own terms and privacy policy. On the free tier of the Gemini API, Google may use what is sent to improve its products. See the [Gemini API terms](https://ai.google.dev/gemini-api/terms).
 
-**If you turn on the site age check (off by default).** With **Check how new a site is** on in Settings, the extension looks up when a site's domain was registered, because scam sites are often only days old. It sends the domain name only (for example `example.com`, not the full address) directly to the registry that runs that domain's ending, using the public RDAP protocol. It finds that registry through a public list from IANA (`data.iana.org`), which it downloads about once a week. Each domain is looked up once; official sites, sites you trust or block, and sites on shared hosting are never looked up. No key or other data goes with these requests. Registries handle them under their own policies.
+**If you turn on the site age check (off by default).** It stays off until you say yes, either when the welcome page asks after you install or with **Check how new a site is** in Settings. When it is on, the extension looks up when a site's domain was registered, because scam sites are often only days old. It sends the domain name only (for example `example.com`, not the full address) directly to the registry that runs that domain's ending, using the public RDAP protocol. It finds that registry through a public list from IANA (`data.iana.org`), which it downloads about once a week. Each domain is looked up once; official sites, sites you trust or block, and sites on shared hosting are never looked up. No key or other data goes with these requests. Registries handle them under their own policies.
 
 **If a QR code can't be read from the screen,** the extension loads that picture again from the address the page got it from. That server sees the same kind of request as when the page loaded the picture. The address inside the code is not sent.
 
@@ -60,7 +60,7 @@ Nothing is sold, and nothing is shared with advertisers, data brokers or anyone 
 
 ## 5. Your control
 * Remove your key in Settings to stop all requests to Google.
-* Turn off **Check how new a site is** to stop all requests to domain registries.
+* Turn off **Check how new a site is** in Settings to stop all requests to domain registries.
 * Turn off **Warn about risky downloads** or the link check in Settings at any time.
 * Remove trusted, blocked and paused sites in Settings, and clear your warning history on the history page.
 * Uninstall the extension to delete everything it stored.
