@@ -12,6 +12,8 @@
 
 This page describes version 2. The badge above shows the version that is live in the store.
 
+**Official website: [trustverifeye.com](https://trustverifeye.com)**
+
 [Version 1 and 2 compared](#version-1-and-version-2) · [How it works](#how-it-works) · [Privacy](#privacy) · [Architecture](ARCHITECTURE.md)
 
 ---
@@ -124,4 +126,4 @@ Read the full [privacy policy](PRIVACY.md) and [terms](TERMS.md).
 
 ---
 
-*The source code is private to protect the detection logic. [Version 1 of this page](https://github.com/mishal636/Trust-VerifEye-Showcase/tree/8d23332) is still available.*
+*© 2026 Mishal. All rights reserved, see [LICENSE](LICENSE). The source code is private to protect the detection logic. [Version 1 of this page](https://github.com/mishal636/Trust-VerifEye-Showcase/tree/8d23332) is still available.*
