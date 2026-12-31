@@ -4,85 +4,76 @@
 
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/gkmjnnoefnmigpjpgkmbhagibnjaodao?label=Chrome%20Web%20Store&color=34d399&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/Trust%20VerifEye/gkmjnnoefnmigpjpgkmbhagibnjaodao)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white)
-![Dependencies](https://img.shields.io/badge/dependencies-none-3FE8C5)
 
 </div>
 
-**Trust VerifEye** is a Chrome extension that checks every website you visit and warns you about scams, fake shops and phishing pages before you type anything. The checks run on your device. A second opinion from Google Gemini is optional and uses your own key.
+**Trust VerifEye** is a free Chrome extension that checks every website you visit and warns you about scams, fake shops and phishing pages before you type anything. The checks run on your device, and you don't need an account.
 
-This page describes version 2. The badge above shows the version that is live in the store.
+This page describes version 2.1. The badge above shows the version that is live in the store.
 
-**Official website: [trustverifeye.com](https://trustverifeye.com)**
+**Official website: [trustverifeye.com](https://trustverifeye.com)**, with free checkers for links, messages, emails and QR codes.
 
-[Version 1 and 2 compared](#version-1-and-version-2) · [How it works](#how-it-works) · [Privacy](#privacy) · [Architecture](ARCHITECTURE.md)
+[See it work](#see-it-work) · [New in 2.1](#new-in-version-21) · [How it works](#how-it-works) · [Website and Telegram bot](#website-and-telegram-bot) · [Privacy](#privacy)
+
+**More:** [every feature](FEATURES.md) · [versions compared](VERSIONS.md) · [architecture](ARCHITECTURE.md)
 
 ---
 
-## Version 1 and version 2
+## See it work
 
-Both versions were opened on the same pages for these pictures. Parcelmoth is an invented company, added to both brand lists for the demo, and its addresses are invented too.
+These pictures come from the real extension, opened on demo pages. Parcelmoth and Moffenby are invented companies, and Parcelmoth was added to the brand list for the demo.
 
-### The same scam page
+### It stops you at a fake login page
 
-Version 1 scored this page 60 and showed a bar at the top. Version 2 scores it 45, because imitating a brand now costs more, and stops the page.
+The address looks harmless, but the page calls itself Parcelmoth and the site isn't Parcelmoth's.
 
-| Version 1 | Version 2 |
+<img src="images/v21-page-login.jpg" alt="Full-page warning over a login page: This may be a fake Parcelmoth site, score 30 of 100, with two reasons">
+
+### It spots a fake shop
+
+Prices cut by 70% or more, no contact details and no returns policy.
+
+<img src="images/v21-page-shop.jpg" alt="Full-page warning over a shop: This shop looks fake, score 10 of 100, with five reasons">
+
+### Before you click, and before you pay
+
+| Point at a link | Click into a card field |
 |:---:|:---:|
-| <img src="images/v1-page-scam.jpg" alt="Version 1: a yellow bar above the scam page, score 60 of 100"> | <img src="images/v2-page-scam.jpg" alt="Version 2: a full warning over the scam page, score 45 of 100"> |
+| <img src="images/v21-link.jpg" alt="A card under a link in an email: the link text says parcelmoth.com, but it goes to parcelmoth-redelivery.xyz"> | <img src="images/v21-card.jpg" alt="A warning beside the card number field: Don't enter your card details here"> |
+| The link says one address and opens another. | It looks at how a field is described, never at what you type. |
 
-### The full-page warning
+### The colour is the verdict
 
-Version 1 covered the page with technical data, some of it placeholder text. Version 2 names the brand being imitated, gives its reasons in plain words, and shows only what was checked.
+| High risk | The reasons | No warning signs | Your week |
+|:---:|:---:|:---:|:---:|
+| <img src="images/v21-popup-login.jpg" width="190" alt="Popup, 30 of 100, this may be a fake Parcelmoth site"> | <img src="images/v21-popup-why.jpg" width="190" alt="Popup reasons, each with the points it cost"> | <img src="images/v21-popup-safe.jpg" width="190" alt="Popup, 100 of 100, no warning signs found"> | <img src="images/v21-stats.jpg" width="190" alt="Weekly recap: sites checked, warnings and the most common reasons"> |
 
-| Version 1 | Version 2 |
+### Settings and history
+
+| Settings | Warning history |
 |:---:|:---:|
-| <img src="images/v1-page-http.jpg" alt="Version 1: dark full-page warning reading Access Restricted, with a technical data table"> | <img src="images/v2-page-http.jpg" alt="Version 2: glass warning reading This may be a fake Parcelmoth site, with three reasons"> |
+| <img src="images/v21-settings.jpg" alt="Settings on one screen: extra checks, your sites and what is always checked"> | <img src="images/v21-history.jpg" alt="Warning history for the last 30 days, with buttons to report phishing or mark a false alarm"> |
 
-### At the card field
+The numbers in the stats and settings pictures are sample data.
 
-On a risky site, version 2 also warns next to password, code and card fields at the moment you use them. It looks at how a field is described, never at what you type.
+---
 
-| Version 1 | Version 2 |
-|:---:|:---:|
-| <img src="images/v1-page-caution.jpg" alt="Version 1: a bar at the top of the page only"> | <img src="images/v2-page-caution.jpg" alt="Version 2: a floating bar and a warning beside the card number field"> |
+## New in version 2.1
 
-### The popup
+- **Known scam sites.** Two public lists of reported phishing sites, refreshed about twice a day and matched on your device.
+- **Fake login pages.** Warns when a page poses as a well-known company on a site that company doesn't own.
+- **Wallet protection.** Stops you at pages that ask for a crypto wallet's recovery phrase.
+- **Fake shop signs.** Extreme discounts, no returns policy, no contact details.
+- **Scam wording.** Two small models, trained on reported scams, compare the address and the page's words with known scams. Both run on your device.
+- **Link and QR checks.** Point at a link, or right-click a link or a QR code.
+- **More brands.** 136 often-copied brands, plus local ones for the Gulf, India, the UK, and the US and Canada.
+- **30 days of history.** Report a site to Google or mark a false alarm. In the popup, you can copy a warning for your family.
+- **Your own block list,** a weekly recap, and the score on the toolbar icon.
+- **Fewer false alarms** on real sites.
 
-The verdict now comes first, as a sentence. The colour says the same thing.
+Two more checks are off until you turn them on: pausing program downloads from risky sites, and checking whether an address was registered in the last 30 days.
 
-| | Fake site | Be careful | No warning signs | Official site |
-|:---:|:---:|:---:|:---:|:---:|
-| **1** | <img src="images/v1-popup-scam.jpg" width="190" alt="Version 1 popup, 60 of 100, caution"> | <img src="images/v1-popup-caution.jpg" width="190" alt="Version 1 popup, 75 of 100, caution"> | <img src="images/v1-popup-safe.jpg" width="190" alt="Version 1 popup, 100 of 100, verified"> | <img src="images/v1-popup-official.jpg" width="190" alt="Version 1 popup, 100 of 100, verified website"> |
-| **2** | <img src="images/v2-popup-scam.jpg" width="190" alt="Version 2 popup, 45 of 100, this may be a fake Parcelmoth site"> | <img src="images/v2-popup-caution.jpg" width="190" alt="Version 2 popup, 75 of 100, be careful on this site"> | <img src="images/v2-popup-safe.jpg" width="190" alt="Version 2 popup, 100 of 100, no warning signs found"> | <img src="images/v2-popup-official.jpg" width="190" alt="Version 2 popup, a seal, this is a known official site"> |
-
-Version 1 called any site with a clean address "verified". Version 2 says "No warning signs found", and keeps the seal for sites on its official list.
-
-### Reasons, stats and settings
-
-| Reasons (version 2) | Stats, version 1 | Stats, version 2 |
-|:---:|:---:|:---:|
-| <img src="images/v2-popup-scam-why.jpg" width="240" alt="Version 2 reasons, each with the points it cost"> | <img src="images/v1-stats.jpg" width="240" alt="Version 1 stats"> | <img src="images/v2-stats.jpg" width="240" alt="Version 2 stats"> |
-
-The numbers in the stats pictures are sample data.
-
-| Settings, version 1 | Settings, version 2 |
-|:---:|:---:|
-| <img src="images/v1-settings.jpg" alt="Version 1 settings: an API key form"> | <img src="images/v2-settings.jpg" alt="Version 2 settings: AI key, trusted sites, paused warnings and appearance"> |
-
-### What changed
-
-| | Version 1 | Version 2 |
-|---|---|---|
-| Brand look-alikes | Costs 15 points. Brands come from Gemini, so the check needs a key | Costs 30 points. 55 brands and their official addresses are built in |
-| Misspelled brands (`paypa1`) | Not caught | Caught |
-| Ordinary words (`pineapple`) | Matched "apple" | Not matched |
-| Who can make a site official | The built-in list, or Gemini | The built-in list only |
-| AI review | Could turn a flagged site to "safe" | Advice only. It can never clear a look-alike |
-| Password, code and card fields | No warning | Warning beside the field |
-| Warnings inside the page | The page's own code could reach them | Kept out of the page's reach, and put back if removed |
-| Score | A number and a list of flags | Each reason shows its points, and they add up to the score |
-| Settings | API key | API key, trusted sites, paused warnings, reduced transparency |
-| Permissions | Storage, navigation, all sites | Storage, all sites |
+See [every feature](FEATURES.md) or [how 2.1 differs from 2.0 and 1.0](VERSIONS.md).
 
 ---
 
@@ -90,14 +81,30 @@ The numbers in the stats pictures are sample data.
 
 Every site starts at 100 points. Each warning sign takes points away.
 
-| Warning sign | Points |
+| Sign in the address | Points |
 |---|:---:|
+| On a list of reported phishing sites | −100 |
 | A raw number address instead of a name | −100 |
+| A link that shows one name before an `@` and opens another site | −50 |
 | Plain HTTP, so the connection is not encrypted | −35 |
 | A known brand name on an address the brand does not own | −30 |
 | An ending scam sites use often, such as `.xyz` or `.top` | −25 |
+| Worded like reported scam addresses | −15 or −25 |
+| Registered in the last 30 days (optional check) | −20 |
 | A messy address: many dashes, many subdomains or look-alike letters | −15 |
-| Free shared hosting, where anyone can publish a page | −10 |
+| Free hosting, or a service where anyone can publish a page | −10 |
+
+| Sign on the page | Points |
+|---|:---:|
+| Asks for a crypto wallet's recovery phrase | −55 |
+| A login page that poses as a known brand | −45 |
+| Words like those on reported scam pages | −15 or −30 |
+| Page and address together look like a scam | −25 |
+| Named after a brand, on free hosting | −25 |
+| A shop with implausible discounts | −20 |
+| A shop with no contact details | −15 |
+| A shop with no returns policy | −15 |
+| A checkout on a site that already has warning signs | −15 |
 
 | Score | What you see |
 |---|---|
@@ -107,15 +114,38 @@ Every site starts at 100 points. Each warning sign takes points away.
 
 Plain HTTP on its own shows the bar only if the page asks for a password, code or card.
 
-**Optional AI review.** With your own Gemini key, flagged sites also get a short second opinion. Answers are kept for 24 hours, so the same site is not sent again and again.
+**Optional AI review.** With your own Gemini key, flagged sites also get a short second opinion. Answers are kept for 24 hours, so the same site is not sent again and again. The AI only advises: it can never clear a site that imitates a brand or is on a scam list.
 
-Trust VerifEye reads addresses, not page content. It cannot catch every scam, and a clean score is not a guarantee.
+Trust VerifEye cannot catch every scam, and a clean score is not a guarantee.
 
-**Built with** plain JavaScript, HTML and CSS on Manifest V3, with no dependencies. Fonts are bundled, and the glass is drawn with CSS and SVG filters.
+**Built with** plain JavaScript, HTML and CSS on Manifest V3. There is no framework, and all of its code comes inside the package. One small library, jsQR, reads QR codes. The whole package is about 1.1 MB.
+
+---
+
+## Website and Telegram bot
+
+[trustverifeye.com](https://trustverifeye.com) works in any browser, in English and Arabic. The checkers run in your browser and send nothing away.
+
+| Tool | What it does |
+|---|---|
+| [Link checker](https://trustverifeye.com/check) | Scores a link without opening it |
+| [Message checker](https://trustverifeye.com/message) | Marks the scam signs in a text, email or chat |
+| [Email checker](https://trustverifeye.com/email) | Shows who really sent a saved email, and what it links to |
+| [QR and screenshot checker](https://trustverifeye.com/picture) | Reads the codes and words in a picture |
+| [Practice game](https://trustverifeye.com/practice) | Pretend chats: spot the scam |
+| [Scam report writer](https://trustverifeye.com/scam-report) | Turns your answers into a statement for the bank or police |
+| [Online safety](https://trustverifeye.com/online-safety) | A quick check and nine short lessons |
+| [Latest warnings](https://trustverifeye.com/alerts) and [common scams](https://trustverifeye.com/scams) | Dated warnings with sources, and 17 guides |
+
+If you have already paid or shared something, start with [Been scammed?](https://trustverifeye.com/been-scammed)
+
+On Telegram, forward a message, link, picture or file to [@TrustVerifEyeBot](https://t.me/TrustVerifEyeBot) and it tells you what looks wrong. It saves nothing and uses no AI company.
 
 ---
 
 ## Privacy
+
+This part is about the extension. The website and bot are covered in the [website's privacy policy](https://trustverifeye.com/privacy).
 
 - Checks, history, stats and settings stay in your browser. There is no VerifEye server, and the developer receives nothing.
 - The addresses you visit are checked on your device. The only thing it always fetches is two public lists of reported phishing sites, about twice a day; those downloads send nothing about you or your browsing.
