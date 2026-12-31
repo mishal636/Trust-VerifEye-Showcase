@@ -1,6 +1,6 @@
 # Privacy Policy for Trust VerifEye
 
-**Effective date:** RELEASE-DATE. Applies to version 2.1.0 and later. Version 2.0.0 is covered by the [earlier policy](https://github.com/mishal636/Trust-VerifEye-Showcase/blob/3e0d1f7/PRIVACY.md), and version 1.0.0 by the [first policy](https://github.com/mishal636/Trust-VerifEye-Showcase/blob/8d23332/PRIVACY.md).
+**Effective date:** 31/12/2026. Applies to version 2.1.0 and later. Version 2.0.0 is covered by the [earlier policy](https://github.com/mishal636/Trust-VerifEye-Showcase/blob/3e0d1f7/PRIVACY.md), and version 1.0.0 by the [first policy](https://github.com/mishal636/Trust-VerifEye-Showcase/blob/8d23332/PRIVACY.md).
 
 Trust VerifEye is built and maintained by one independent developer. The developer runs no server for it and receives no data from it.
 

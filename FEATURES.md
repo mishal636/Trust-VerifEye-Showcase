@@ -176,9 +176,11 @@ This part is optional and needs your own Google Gemini key.
 | Page | What it has |
 |---|---|
 | [Common scams](https://trustverifeye.com/scams) | 17 guides with sources, from parcel fees and fake jobs to romance scams and blackmail |
-| [Latest warnings](https://trustverifeye.com/alerts) | Dated warnings, each with its source |
+| [Latest warnings](https://trustverifeye.com/alerts) | Dated warnings, each with its source, and a page for each of 13 countries |
 | [How to avoid scams](https://trustverifeye.com/avoid-scams) | Three habits, settings to change once, and a family plan |
 | [Been scammed?](https://trustverifeye.com/been-scammed) | What to do first, by what they got, and who to call |
+| [Clicked a phishing link?](https://trustverifeye.com/clicked-link) | What to do next |
+| [A scammer has my details](https://trustverifeye.com/scammer-has-my-details) | What to do for each kind of detail |
 
 Currency, warnings, and police and bank contacts match your country. 13 are covered: the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, India, Pakistan, Egypt, the US, the UK, Canada and Australia. The country comes from your time zone, and you can change it at the foot of each page.
 

@@ -73,7 +73,7 @@ The numbers in the stats and settings pictures are sample data.
 
 Two more checks are off until you turn them on: pausing program downloads from risky sites, and checking whether an address was registered in the last 30 days.
 
-See [every feature](FEATURES.md) or [how 2.1 differs from 2.0 and 1.0](VERSIONS.md).
+See the [release notes](https://trustverifeye.com/whats-new), [every feature](FEATURES.md) or [how 2.1 differs from 2.0 and 1.0](VERSIONS.md).
 
 ---
 
