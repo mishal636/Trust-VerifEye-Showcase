@@ -1,5 +1,82 @@
 # Trust VerifEye: Architecture
 
+## Version 2.1.0
+
+Version 2.1 keeps the 100-point score and adds three sources of evidence: public scam lists, the page itself, and two small trained models. All of them run on the device.
+
+```
+trustverifeye/
+├── manifest.json
+├── data/
+│   ├── global_hub.json         # Official sites
+│   ├── brands.json             # 136 brands scammers imitate, with their official domains
+│   ├── regional_brands.json    # Local brands for four regions
+│   ├── popular_sites.txt       # About 99,400 popular sites, to prevent false alarms
+│   ├── public_suffix_list.dat  # Which part of an address a person registers
+│   ├── scam_model.json         # Weights: wording of an address
+│   └── page_model.json         # Weights: words on a page
+├── popup/                      # Verdict, reasons, stats, weekly recap
+├── options/                    # Extra checks, your sites, what is always checked
+├── history/                    # 30 days of warnings
+├── welcome/                    # Shown once, on a new install
+├── check/                      # Small window for a check the page can't show
+├── download/                   # Window for a paused download
+├── vendor/jsQR.js              # QR code reader
+└── scripts/
+    ├── background.js           # Service worker: scoring, scam lists, site age, badge
+    ├── shared.js               # Points, score bands, AI request, history, recap
+    ├── scam-model.js           # Runs the address model
+    ├── page-model.js           # Runs the page model
+    ├── page-words.js           # Turns a page's words into numbers
+    ├── login.js, shop.js       # Read login pages and shops
+    ├── links.js, hover.js      # Finds where a link really goes, checks it on hover
+    ├── check.js, check-card.js # Right-click check of links and QR codes
+    ├── downloads.js, download-card.js  # Optional download warning
+    ├── content.js, fields.js   # Banner, full-page warning, field warning
+    └── glass.js, glass.css     # Glass surfaces shared by every screen
+```
+
+**Flow**
+
+1. The content script starts before the page's own code and asks the background for a score.
+2. The background checks the trusted, blocked and official lists. Devices on the local network are skipped.
+3. It checks the scam lists, then scores the address with the rules and the address model.
+4. Once the page has loaded, the page scripts look for login forms, wallet phrases, shop signs and scam wording. They pass the background the few facts it needs, and it scores the site again.
+5. The page shows nothing, a banner or a full-page warning. The toolbar badge shows the score.
+6. If a key is set and the site is flagged, the background asks Gemini for a second opinion.
+
+**Decisions**
+
+| Decision | Reason |
+|---|---|
+| Scam lists are downloaded whole and matched on the device | Asking a server about each site would tell it where you browse |
+| Popular sites are taken out of the scam lists | Public lists sometimes name a real site by mistake |
+| A list entry can never take a whole hosting service or brand with it | One bad page on a shared service is not the service |
+| The models are plain weights in a file, with no AI service behind them | They work offline, cost nothing and send nothing |
+| When a model is unsure, it counts only on top of another sign | A guess alone should not warn anyone |
+| What a page calls itself is compared with who owns the site | A copied login page can sit on an address that gives nothing away |
+| Local brands follow the device's time zone | No location permission and no lookup |
+| A region's brands stay on for 30 days after you leave | Travellers still get scams from home |
+| Hovering or right-clicking never opens the link | Opening it can confirm to a scammer that the address is live |
+| The site age check is off until you turn it on | It is the only check that sends a site's name out without a Gemini key |
+| Downloads is an optional permission | Only people who want that check should be asked for it |
+| Every rule change runs against a large made-up test set | A rule that catches more scams must not flag more real sites |
+
+More than 130 automated tests cover scoring, brand matching, warnings, lists, stored data, both models and the packaged files.
+
+**Permissions**
+
+| Permission | Reason |
+|---|---|
+| `storage` | Settings, lists, history and stats, on the device |
+| `contextMenus` | "Check link" and "Check QR code" in the right-click menu |
+| All sites | Check each address and show warnings on the page |
+| `downloads` (optional) | Asked for only when you turn on the download warning |
+
+---
+
+> Everything below describes earlier versions and is kept as a record.
+
 ## Version 2.0.0
 
 Version 2 keeps the 100-point engine and rebuilds most of what surrounds it.
